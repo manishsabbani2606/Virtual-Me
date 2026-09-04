@@ -4,15 +4,27 @@ A lightweight, single-file web app for logging daily support tasks and attendanc
 and exporting a branded **weekly PDF report** for management review.
 
 **Author:** Manish Kumar Sabbani — Technical Support Analyst, TechSquad LLC
-**Version:** 2.0
+**Version:** 2.1 (adds user login)
 
 ## Quick start
 
 Open **`task-tracker-2.0.html`** in any modern browser (Chrome or Edge recommended).
-No installation, no server, no sign-in — it runs straight from the file, fully offline.
+No installation, no server — it runs straight from the file, fully offline.
+
+## Accounts & login
+
+On first open you create a profile (name, company, role, email, password) and sign in.
+The file can be shared with others — **each person has a private, on-device profile** and
+sees only their own timesheets; a **Sign out** button switches profiles. Passwords are
+stored hashed (salted SHA-256), never in plain text.
+
+> **On-device only:** accounts and data live in each user's own browser. The author does
+> not receive other users' data, profiles don't sync across devices, and the login is a
+> convenience gate — not server-grade security. Keep a backup file.
 
 ## Daily use
 
+0. **Sign in** to your profile (or create one on first use).
 1. Click **In** to clock in on arrival, **Out** when you leave.
 2. Log each task — description, optional ticket #, category, priority, minutes — then **Add task**.
 3. Update each task's status (Open → In Progress → Resolved) as work progresses.
@@ -33,6 +45,7 @@ The report includes an attendance summary table and full daily task detail, bran
 
 ## Features
 
+- User accounts / login — private, per-user local profiles in one shared file
 - Task fields: ticket #, category (9 types), priority (Low/Medium/High/Urgent), status, time
 - Clock in/out with automatic hour calculation
 - KPI dashboard (hours today, task time, open tasks, week total)
